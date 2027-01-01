@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="./favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Buddha Pūjā" />
+    <title>Buddha Pūjā &amp; Sīla | Pāḷi Chanting &amp; Precepts</title>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        try {
+          var scheme = localStorage.getItem("buddha_puja_scheme");
+          if (scheme === "light" || scheme === "dark") {
+            if (meta) meta.content = scheme;
+            root.setAttribute("data-theme", scheme);
+          } else {
+            if (meta) meta.content = "light dark";
+            root.removeAttribute("data-theme");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      :root {
+        color-scheme: light dark;
+
+        --bg-light: #fdfdfc;
+        --bg-dark: #000000;
+        --text-light: #1f2328;
+        --text-dark: #f0f0f0;
+        --muted-light: #57606a;
+        --muted-dark: #a0a0a0;
+        --surface-light: #f6f5f0;
+        --surface-dark: #111111;
+        --hover-light: #eae8dd;
+        --hover-dark: #1a1a1a;
+        --border-light: #e2e0d5;
+        --border-dark: #262626;
+        --accent-light: #8b2500;
+        --accent-dark: #e07a3c;
+        --en-light: #772e03;
+        --en-dark: #d8b4fe;
+        --vi-light: #1e3a8a;
+        --vi-dark: #93c5fd;
+        --scrollbar-track-light: #f6f5f0;
+        --scrollbar-track-dark: #000000;
+        --scrollbar-thumb-light: #8c959f;
+        --scrollbar-thumb-dark: #4d4d4d;
+
+        --bg: var(--bg-light);
+        --text: var(--text-light);
+        --muted: var(--muted-light);
+        --surface: var(--surface-light);
+        --hover: var(--hover-light);
+        --border: var(--border-light);
+        --accent: var(--accent-light);
+        --en-color: var(--en-light);
+        --vi-color: var(--vi-light);
+        --scrollbar-track: var(--scrollbar-track-light);
+        --scrollbar-thumb: var(--scrollbar-thumb-light);
+
+        --pali-font: "Noto Sans", "DejaVu Sans", "Times Ext Roman", "Indic Times", "Doulos SIL", "Tahoma", "Arial Unicode MS", "Gentium", sans-serif;
+        --ui-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+
+      :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+        color-scheme: dark;
+      }
+      :root:has(> head > meta[name="color-scheme"][content="light"]) {
+        color-scheme: light;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: var(--bg-dark);
+          --text: var(--text-dark);
+          --muted: var(--muted-dark);
+          --surface: var(--surface-dark);
+          --hover: var(--hover-dark);
+          --border: var(--border-dark);
+          --accent: var(--accent-dark);
+          --en-color: var(--en-dark);
+          --vi-color: var(--vi-dark);
+          --scrollbar-track: var(--scrollbar-track-dark);
+          --scrollbar-thumb: var(--scrollbar-thumb-dark);
+        }
+      }
+
+      :root[data-theme="dark"] {
+        --bg: var(--bg-dark);
+        --text: var(--text-dark);
+        --muted: var(--muted-dark);
+        --surface: var(--surface-dark);
+        --hover: var(--hover-dark);
+        --border: var(--border-dark);
+        --accent: var(--accent-dark);
+        --en-color: var(--en-dark);
+        --vi-color: var(--vi-dark);
+        --scrollbar-track: var(--scrollbar-track-dark);
+        --scrollbar-thumb: var(--scrollbar-thumb-dark);
+      }
+
+      @supports (color: light-dark(white, black)) {
+        :root {
+          --bg: light-dark(var(--bg-light), var(--bg-dark));
+          --text: light-dark(var(--text-light), var(--text-dark));
+          --muted: light-dark(var(--muted-light), var(--muted-dark));
+          --surface: light-dark(var(--surface-light), var(--surface-dark));
+          --hover: light-dark(var(--hover-light), var(--hover-dark));
+          --border: light-dark(var(--border-light), var(--border-dark));
+          --accent: light-dark(var(--accent-light), var(--accent-dark));
+          --en-color: light-dark(var(--en-light), var(--en-dark));
+          --vi-color: light-dark(var(--vi-light), var(--vi-dark));
+          --scrollbar-track: light-dark(var(--scrollbar-track-light), var(--scrollbar-track-dark));
+          --scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
+        }
+      }
+
+      :root {
+        accent-color: var(--accent);
+        scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--ui-font);
+        line-height: 1.6;
+        min-height: 100svh;
+      }
+
+      .theme-toggle {
+        position: fixed;
+        top: max(14px, env(safe-area-inset-top));
+        right: max(14px, env(safe-area-inset-right));
+        z-index: 100;
+        width: 44px;
+        height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--surface);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        cursor: pointer;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+      }
+      .theme-toggle:hover {
+        background: var(--hover);
+        border-color: var(--accent);
+      }
+      .theme-toggle:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .theme-toggle svg {
+        width: 20px;
+        height: 20px;
+        fill: currentColor;
+      }
+
+      .theme-toggle .icon-to-light {
+        display: none;
+      }
+      .theme-toggle .icon-to-dark {
+        display: block;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .theme-toggle .icon-to-light {
+          display: block;
+        }
+        :root:not([data-theme="light"]) .theme-toggle .icon-to-dark {
+          display: none;
+        }
+      }
+      :root[data-theme="dark"] .theme-toggle .icon-to-light {
+        display: block;
+      }
+      :root[data-theme="dark"] .theme-toggle .icon-to-dark {
+        display: none;
+      }
+      :root[data-theme="light"] .theme-toggle .icon-to-light {
+        display: none;
+      }
+      :root[data-theme="light"] .theme-toggle .icon-to-dark {
+        display: block;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .page {
+        max-width: 860px;
+        min-height: 100svh;
+        margin: 0 auto;
+        padding: 64px 20px 36px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 40px;
+      }
+
+      .hero {
+        text-align: center;
+        padding-top: 8px;
+      }
+      .homage {
+        margin: 0 0 12px;
+        font-family: var(--pali-font);
+        font-style: italic;
+        font-size: 0.95rem;
+        color: var(--muted);
+      }
+      .hero h1 {
+        margin: 0;
+        font-family: var(--pali-font);
+        font-size: clamp(1.9rem, 5vw, 2.75rem);
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        color: var(--text);
+        line-height: 1.2;
+      }
+      .subtitle {
+        margin: 10px 0 0;
+        font-size: 1.02rem;
+        color: var(--muted);
+      }
+
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        margin-top: 20px;
+      }
+      .card-grid .card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+      }
+
+      .card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 24px;
+        background: var(--surface);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        text-decoration: none;
+        transition:
+          transform 0.18s ease,
+          border-color 0.18s ease,
+          background-color 0.18s ease;
+      }
+      .card:hover {
+        background: var(--hover);
+        border-color: var(--accent);
+        transform: translateY(-2px);
+      }
+      .card:active {
+        transform: translateY(0);
+      }
+      .card:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .card,
+        .theme-toggle {
+          transition: none;
+        }
+        .card:hover {
+          transform: none;
+        }
+      }
+
+      .card-body {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .eyebrow svg {
+        width: 16px;
+        height: 16px;
+        fill: currentColor;
+        flex-shrink: 0;
+      }
+
+      .card-title {
+        margin: 0;
+        font-family: var(--pali-font);
+        font-size: 1.3rem;
+        font-weight: 700;
+        line-height: 1.3;
+        color: var(--text);
+      }
+
+      .desc-en {
+        margin: 0;
+        font-size: 0.94rem;
+        color: var(--en-color);
+        opacity: 0.92;
+      }
+      .desc-vi {
+        margin: 0;
+        font-size: 0.92rem;
+        color: var(--vi-color);
+        opacity: 0.92;
+      }
+
+      .card-footer {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .tag {
+        font-size: 0.75rem;
+        font-weight: 500;
+        padding: 3px 9px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--muted);
+      }
+
+      .cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--accent);
+      }
+      .cta svg {
+        width: 17px;
+        height: 17px;
+        fill: currentColor;
+        transition: transform 0.16s ease;
+      }
+      .card:hover .cta svg {
+        transform: translateX(3px);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cta svg {
+          transition: none;
+        }
+        .card:hover .cta svg {
+          transform: none;
+        }
+      }
+
+      .install-guide {
+        margin-top: 20px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 14px 18px;
+      }
+      .install-guide summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.92rem;
+        color: var(--text);
+        list-style: none;
+      }
+      .install-guide summary::-webkit-details-marker {
+        display: none;
+      }
+      .install-guide summary:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
+        border-radius: 6px;
+      }
+      .guide-summary-title {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .install-guide summary svg {
+        width: 18px;
+        height: 18px;
+        fill: var(--accent);
+        flex-shrink: 0;
+      }
+      .guide-chevron {
+        transition: transform 0.18s ease;
+      }
+      .install-guide[open] .guide-chevron {
+        transform: rotate(180deg);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .guide-chevron {
+          transition: none;
+        }
+      }
+      .guide-content {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .guide-intro {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-size: 0.85rem;
+      }
+      .guide-intro p,
+      .guide-item p {
+        margin: 0;
+      }
+      .guide-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .guide-item {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 0.82rem;
+        line-height: 1.5;
+      }
+      .guide-item h3 {
+        margin: 0;
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: var(--accent);
+      }
+      .guide-intro a,
+      .guide-item a {
+        color: var(--accent);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+        font-weight: 500;
+      }
+      .guide-intro a:focus-visible,
+      .guide-item a:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+        border-radius: 4px;
+      }
+      .guide-en {
+        color: var(--en-color);
+        opacity: 0.92;
+      }
+      .guide-vi {
+        color: var(--vi-color);
+        opacity: 0.92;
+      }
+
+      .resources {
+        border-top: 1px solid var(--border);
+        padding-top: 20px;
+        text-align: center;
+        font-size: 0.85rem;
+        color: var(--muted);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .resource-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 8px 16px;
+      }
+      .resource-links a {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 500;
+      }
+      .resource-links a:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .resource-links a:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+        border-radius: 4px;
+      }
+      .dhamma-note {
+        margin: 0;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+      .offline-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 8px 12px;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+      .offline-row[hidden] {
+        display: none;
+      }
+      .check-update-btn {
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--accent);
+        font-family: var(--ui-font);
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 4px 11px;
+        cursor: pointer;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+      }
+      .check-update-btn:hover:not(:disabled) {
+        background: var(--hover);
+        border-color: var(--accent);
+      }
+      .check-update-btn:disabled {
+        opacity: 0.6;
+        cursor: default;
+      }
+      .check-update-btn:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      @media (max-width: 679px) {
+        .page {
+          padding: 64px 16px 28px;
+          gap: 32px;
+        }
+        .card-grid {
+          grid-template-columns: 1fr;
+          margin-top: 24px;
+        }
+        .guide-grid {
+          grid-template-columns: 1fr;
+        }
+        .card {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <button
+      class="theme-toggle"
+      id="theme-toggle"
+      type="button"
+      aria-label="Toggle color theme"
+      title="Toggle Light / Dark theme"
+    >
+      <svg class="icon-to-dark" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"
+        />
+      </svg>
+      <svg class="icon-to-light" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z"
+        />
+      </svg>
+      <span class="sr-only" id="theme-label">Switch color theme</span>
+    </button>
+
+    <div class="page">
+      <main>
+        <header class="hero">
+          <p class="homage">Namo tassa bhagavato arahato sammāsambuddhassa</p>
+          <h1>Buddha Pūjā &amp; Sīla</h1>
+          <p class="subtitle">
+            Pāḷi Chanting &amp; Precepts &middot; Lễ Bái Tam Bảo &amp; Quy Y Thọ Giới
+          </p>
+        </header>
+
+        <details class="install-guide" id="install-guide">
+          <summary>
+            <span class="guide-summary-title">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 2C6.49 2 2 6.49 2 12s4.49 10 10 10 10-4.49 10-10S17.51 2 12 2zm-1 8V6h2v4h3l-4 4-4-4h3zm6 7H7v-2h10v2z"
+                />
+              </svg>
+              <span>How to install &amp; use offline &middot; Hướng dẫn cài đặt ngoại tuyến</span>
+            </span>
+            <svg class="guide-chevron" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" />
+            </svg>
+          </summary>
+          <div class="guide-content">
+            <div class="guide-intro">
+              <p class="guide-en">
+                Visiting this site online (<a
+                  href="https://puja.tipitakapali.org"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >https://puja.tipitakapali.org</a>) automatically caches all pages for offline use. When a new version is published, a reload banner appears automatically (or click <strong>Check for updates</strong> below).
+              </p>
+              <p class="guide-vi">
+                Khi truy cập trực tuyến (<a
+                  href="https://puja.tipitakapali.org"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >https://puja.tipitakapali.org</a>), toàn bộ các trang sẽ được tự động lưu để dùng ngoại tuyến. Khi có phiên bản mới, thông báo tải lại sẽ tự xuất hiện (hoặc nhấn <strong>Check for updates</strong> bên dưới).
+              </p>
+            </div>
+            <div class="guide-grid">
+              <div class="guide-item">
+                <h3>iOS / iPadOS (Safari)</h3>
+                <p class="guide-en">
+                  Open this page in <strong>Safari</strong> &rarr; tap <strong>Share</strong> &rarr; select <strong>Add to Home Screen</strong> &rarr; tap <strong>Add</strong>.
+                </p>
+                <p class="guide-vi">
+                  Mở trang bằng <strong>Safari</strong> &rarr; nhấn <strong>Chia sẻ</strong> &rarr; chọn <strong>Thêm vào Màn hình chính</strong> &rarr; nhấn <strong>Thêm</strong>.
+                </p>
+              </div>
+              <div class="guide-item">
+                <h3>Android (Chrome / Edge)</h3>
+                <p class="guide-en">
+                  Tap the browser menu (<strong>&#8942;</strong>) &rarr; select <strong>Install app</strong> or <strong>Add to Home screen</strong>.
+                </p>
+                <p class="guide-vi">
+                  Nhấn menu trình duyệt (<strong>&#8942;</strong>) &rarr; chọn <strong>Cài đặt ứng dụng</strong> hoặc <strong>Thêm vào màn hình chính</strong>.
+                </p>
+              </div>
+              <div class="guide-item">
+                <h3>Desktop / Local Files</h3>
+                <p class="guide-en">
+                  Click the <strong>Install</strong> icon in the address bar (Chrome / Edge), or save the files locally and open <code>index.html</code> anytime.
+                </p>
+                <p class="guide-vi">
+                  Nhấn biểu tượng <strong>Cài đặt</strong> trên thanh địa chỉ (Chrome / Edge), hoặc lưu các tệp về máy và mở <code>index.html</code> bất cứ lúc nào.
+                </p>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <section class="card-grid" aria-label="Chanting and precept texts">
+          <a class="card" href="./buddha-puja.html">
+            <div class="card-body">
+              <span class="eyebrow">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M19 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h13c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 18H6V4h2v8l2.5-1.5L13 12V4h6v16z"
+                  />
+                </svg>
+                Veneration &middot; Cúng Dường &amp; Lễ Bái
+              </span>
+              <h2 class="card-title">Buddha Pūjā</h2>
+              <p class="desc-en">
+                Offerings of light, incense, flowers, water, fruit, and food; recollection of the
+                Triple Gem; asking forgiveness, rejoicing in merit, and dedication — with English
+                &amp; Vietnamese meanings.
+              </p>
+              <p class="desc-vi">
+                Nghi thức cúng dường đèn, hương, hoa, nước, trái cây, vật thực; ân đức Tam Bảo;
+                sám hối, tùy hỷ và hồi hướng phước — kèm bản dịch Anh – Việt, cuộn mượt và 17 bộ chữ Pāḷi.
+              </p>
+            </div>
+            <div class="card-footer">
+              <div class="tags">
+                <span class="tag">EN &middot; VI Meanings</span>
+                <span class="tag">Smooth Auto-Scroll</span>
+                <span class="tag">17 Pāḷi Scripts</span>
+                <span class="tag">Section TOC</span>
+              </div>
+              <span class="cta">
+                Open Buddha Pūjā
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" />
+                </svg>
+              </span>
+            </div>
+          </a>
+
+          <a class="card" href="./sila.html">
+            <div class="card-body">
+              <span class="eyebrow">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-4 6V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h10c.55 0 1-.45 1-1z"
+                  />
+                </svg>
+                Refuges &amp; Precepts &middot; Quy Y &amp; Thọ Giới
+              </span>
+              <h2 class="card-title">Tisaraṇa &amp; Sīla</h2>
+              <p class="desc-en">
+                Taking the Three Refuges &amp; Five or Eight Precepts (Pañcasīla / Aṭṭhasīla) with
+                Bhikkhu &amp; Candidate roles, 5/8 precept filter, and English &amp; Vietnamese meanings.
+              </p>
+              <p class="desc-vi">
+                Nghi thức Quy Y Tam Bảo &amp; Thọ Ngũ Giới / Bát Quan Trai Giới với phân vai Vị thầy
+                – Người thọ giới, bộ lọc 5/8 giới và bản dịch Anh – Việt.
+              </p>
+            </div>
+            <div class="card-footer">
+              <div class="tags">
+                <span class="tag">5 &amp; 8 Precepts</span>
+                <span class="tag">Role Focus</span>
+                <span class="tag">EN &middot; VI Meanings</span>
+                <span class="tag">17 Pāḷi Scripts</span>
+              </div>
+              <span class="cta">
+                Open Sīla
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" />
+                </svg>
+              </span>
+            </div>
+          </a>
+
+          <a class="card" href="./khamami.html">
+            <div class="card-body">
+              <span class="eyebrow">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                  />
+                </svg>
+                Forgiveness &amp; Merit &middot; Sám Hối &amp; Tuỳ Hỷ Phước
+              </span>
+              <h2 class="card-title">Khamāmi &middot; Ask For Forgiveness &amp; Rejoice in Merit</h2>
+              <p class="desc-en">
+                Āvuso / Junior &amp; Bhante / Senior dialogue for worship, rejoicing in and sharing
+                merit, and asking forgiveness by way of the three doors — with role focus, EN &amp;
+                VI meanings, and 17 Pāḷi scripts.
+              </p>
+              <p class="desc-vi">
+                Nghi thức đối đáp Vị nhỏ (Phật tử) – Vị lớn (Bhante) về đảnh lễ, tùy hỷ và chia
+                phước, sám hối ba môn thân – khẩu – ý, kèm phân vai, nghĩa Anh – Việt và 17 bộ chữ Pāḷi.
+              </p>
+            </div>
+            <div class="card-footer">
+              <div class="tags">
+                <span class="tag">Āvuso &middot; Bhante</span>
+                <span class="tag">Role Focus</span>
+                <span class="tag">EN &middot; VI Meanings</span>
+                <span class="tag">17 Pāḷi Scripts</span>
+              </div>
+              <span class="cta">
+                Open Khamāmi
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" />
+                </svg>
+              </span>
+            </div>
+          </a>
+        </section>
+      </main>
+
+      <footer class="resources">
+        <div class="resource-links">
+          <a
+            href="https://github.com/vpnry/puja"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub Repository
+          </a>
+        </div>
+        <div class="offline-row" id="offline-row" hidden>
+          <span id="offline-status">Caching for offline use…</span>
+          <button type="button" class="check-update-btn" id="btn-check-update">
+            Check for updates
+          </button>
+        </div>
+        <p class="dhamma-note">For free distribution only &middot; Dhammadāna</p>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var SCHEME_KEY = "buddha_puja_scheme";
+        var root = document.documentElement;
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        var toggleBtn = document.getElementById("theme-toggle");
+        var themeLabel = document.getElementById("theme-label");
+        var darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+        function getStoredScheme() {
+          try {
+            var val = localStorage.getItem(SCHEME_KEY);
+            return val === "light" || val === "dark" ? val : null;
+          } catch (e) {
+            return null;
+          }
+        }
+
+        function getRenderedScheme() {
+          return getStoredScheme() || (darkQuery.matches ? "dark" : "light");
+        }
+
+        function applyScheme() {
+          var stored = getStoredScheme();
+          if (stored === "light" || stored === "dark") {
+            if (meta) meta.content = stored;
+            root.setAttribute("data-theme", stored);
+          } else {
+            if (meta) meta.content = "light dark";
+            root.removeAttribute("data-theme");
+          }
+          var rendered = getRenderedScheme();
+          var nextLabel =
+            rendered === "dark" ? "Switch to light theme" : "Switch to dark theme";
+          toggleBtn.setAttribute("aria-label", nextLabel);
+          if (themeLabel) themeLabel.textContent = nextLabel;
+        }
+
+        toggleBtn.addEventListener("click", function () {
+          var current = getRenderedScheme();
+          var target = current === "dark" ? "light" : "dark";
+          var sys = darkQuery.matches ? "dark" : "light";
+          try {
+            if (target === sys) {
+              localStorage.removeItem(SCHEME_KEY);
+            } else {
+              localStorage.setItem(SCHEME_KEY, target);
+            }
+          } catch (e) {}
+          applyScheme();
+        });
+
+        darkQuery.addEventListener("change", applyScheme);
+        window.addEventListener("storage", function (e) {
+          if (e.key === SCHEME_KEY) applyScheme();
+        });
+
+        applyScheme();
+      })();
+    </script>
+    <script src="./sw-register.js" defer></script>
+  </body>
+</html>

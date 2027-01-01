@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="aura" cx="50%" cy="44%" r="54%">
+      <stop offset="0%" stop-color="#fff8ec"/>
+      <stop offset="65%" stop-color="#faf6ee"/>
+      <stop offset="100%" stop-color="#f2ece0"/>
+    </radialGradient>
+    <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5a623"/>
+      <stop offset="55%" stop-color="#d9641e"/>
+      <stop offset="100%" stop-color="#9e2f08"/>
+    </linearGradient>
+    <linearGradient id="centerPetal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e58038"/>
+      <stop offset="100%" stop-color="#9e2f08"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="26" fill="url(#aura)"/>
+  <circle cx="64" cy="64" r="46.5" fill="none" stroke="#8b2500" stroke-width="2.6" opacity="0.34"/>
+  <!-- Padipa flame -->
+  <path fill="url(#flame)" d="M64 25.5c7.8 11.6 12.2 20.6 12.2 28.6 0 7-5.5 12.4-12.2 12.4s-12.2-5.4-12.2-12.4c0-8 4.4-17 12.2-28.6z"/>
+  <path fill="#fff3cc" d="M64 39c3.7 6 5.6 10.8 5.6 15.2 0 3.6-2.5 6.2-5.6 6.2s-5.6-2.6-5.6-6.2c0-4.4 1.9-9.2 5.6-15.2z"/>
+  <!-- Blooming 5-petal lotus (Puppha) -->
+  <path fill="#8b2500" d="M64 91C45.5 91 32 82 27 68c13.8-.2 26.8 7.6 37 23z"/>
+  <path fill="#8b2500" d="M64 91C82.5 91 96 82 101 68c-13.8-.2-26.8 7.6-37 23z"/>
+  <path fill="#c24914" d="M64 91.2C50 87.6 40.5 75.6 39.5 58.6 52.5 63 60.8 74.6 64 91.2z"/>
+  <path fill="#c24914" d="M64 91.2C78 87.6 87.5 75.6 88.5 58.6 75.5 63 67.2 74.6 64 91.2z"/>
+  <path fill="url(#centerPetal)" d="M64 63c8.6 8 10.2 19.6 0 28.4C53.8 82.6 55.4 71 64 63z"/>
+  <!-- Offering pedestal -->
+  <rect x="43" y="96" width="42" height="4.6" rx="2.3" fill="#8b2500"/>
+</svg>
